@@ -1,0 +1,25 @@
+[project]
+name = "linopy-tutorials-gamspy"
+version = "0.1.0"
+description = "GAMSPy translations of the linopy tutorial notebooks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["gamspy>=1.31"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "ruff"]
+oracle = ["linopy", "highspy", "gurobipy", "matplotlib", "polars", "mathspec==0.5.0a2; python_version >= '3.12'"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
